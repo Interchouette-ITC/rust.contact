@@ -33,4 +33,4 @@ serenade-view = { version = "1.0", optional = true, features = ["leptos-ssr"] }
 anyhow = "1"
 
 [build-dependencies]
-rangular-build = "1.1"
+rangular-build = "1.2"

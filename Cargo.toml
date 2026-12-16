@@ -9,4 +9,4 @@ publish = false
 
 [workspace.dependencies]
 leptos = { version = "0.8", default-features = false }
-rangular = "1.1"
+rangular = "1.2"

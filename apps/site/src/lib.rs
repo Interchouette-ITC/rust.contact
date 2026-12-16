@@ -258,7 +258,7 @@ mod tests {
             ("home", "Projects with their own purpose"),
             ("serenade", "Modular by design. Rust-native."),
             ("rustashop", "Commerce, built in Rust."),
-            ("rangular", "Angular-shaped templates for Leptos."),
+            ("rangular", "Angular-shaped templates for Leptos and GPUI."),
             (
                 "opentrading",
                 "Charting, signals, and AI-assisted workflows.",

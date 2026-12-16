@@ -52,7 +52,7 @@ fn page_metadata(page: &str) -> (&'static str, &'static str) {
         ),
         "rangular" => (
             "rangular - ITC Rust project",
-            "Explore rangular, Angular-shaped Leptos templates with automated component and SCSS builds.",
+            "Explore rangular, Angular-shaped templates for Leptos and GPUI with automated component and SCSS builds.",
         ),
         "opentrading" => (
             "OpenTrading - ITC Rust project",

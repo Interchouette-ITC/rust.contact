@@ -3,8 +3,8 @@ use super::project_page::ProjectDefinition;
 pub static PROJECT: ProjectDefinition = ProjectDefinition {
     name: "rangular",
     category: "UI TEMPLATING",
-    headline: "Angular-shaped templates for Leptos.",
-    description: "rangular brings familiar HTML and SCSS templates to Leptos with compile-time lowering, a Rust host, and a build helper that discovers components and assembles their styles.",
+    headline: "Angular-shaped templates for Leptos and GPUI.",
+    description: "rangular brings familiar HTML and SCSS templates to Leptos on the web and to GPUI on the desktop, with compile-time lowering, a Rust host, and a build helper that discovers components and assembles their styles.",
     href: "https://rangular.interchouette.net/",
     link_label: "Visit rangular",
     repository: "https://github.com/Interchouette-ITC/rangular",
@@ -20,7 +20,11 @@ pub static PROJECT: ProjectDefinition = ProjectDefinition {
         ),
         (
             "AOT Compilation",
-            "Compile templates at build time to Leptos view!() macros for zero-runtime-overhead rendering.",
+            "Compile templates at build time to Leptos view!() macros or GPUI views for zero-runtime-overhead rendering.",
+        ),
+        (
+            "GPUI Desktop Backend",
+            "Lower the same component templates to GPUI with an SCSS-to-style-builder bridge for native desktop demos.",
         ),
         (
             "Runtime Interpreter",
@@ -28,7 +32,7 @@ pub static PROJECT: ProjectDefinition = ProjectDefinition {
         ),
         (
             "SCSS Compilation",
-            "Build-time SCSS-to-CSS compilation with Bootstrap SCSS variable support for theming.",
+            "Build-time SCSS-to-CSS compilation with Bootstrap SCSS variable support for theming, plus GPUI style output.",
         ),
         (
             "Cargo Build Helper",
@@ -43,10 +47,11 @@ pub static PROJECT: ProjectDefinition = ProjectDefinition {
             "Dependency injection hierarchy mirroring Angular's provide/inject pattern for shared state and services.",
         ),
     ],
-    architecture: "The rangular-build helper scans convention-based component folders, compiles each HTML template into a generated Rust view, and combines optional global SCSS with component stylesheets. A short Cargo build script configures those input and output paths. The AOT compiler parses Angular-shaped templates and lowers them to Leptos view!() Rust code; the runtime interpreter instead evaluates expressions through the expr and host crates. Both paths render through Leptos in the browser as WebAssembly or on the server for SSR.",
+    architecture: "The rangular-build helper scans convention-based component folders, compiles each HTML template into a generated Rust view, and combines optional global SCSS with component stylesheets. A short Cargo build script configures those input and output paths. The AOT compiler parses Angular-shaped templates and lowers them to Leptos view!() Rust or to GPUI views; the runtime interpreter instead evaluates expressions through the expr and host crates. Leptos targets run in the browser as WebAssembly or on the server for SSR; the GPUI backend targets native desktop.",
     tech_stack: &[
         "Rust",
         "Leptos",
+        "GPUI",
         "rangular-build",
         "Cargo",
         "Trunk",
