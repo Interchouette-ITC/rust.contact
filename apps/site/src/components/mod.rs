@@ -1,6 +1,7 @@
 use leptos::reactive::{signal::RwSignal, traits::Get};
 use rangular::host::{Host, HostError, Value};
 
+pub mod consent_banner;
 pub mod interfire_project;
 pub mod itcy_project;
 pub mod opentrading_project;
