@@ -181,7 +181,7 @@ mod tests {
             "content=\"https://rust.contact/rust.contact.png\"",
             "name=\"twitter:card\" content=\"summary_large_image\"",
             "type=\"application/ld+json\"",
-            "\"@context\":\"https://schema.org\"",
+            "\"@context\": \"https://schema.org\"",
         ] {
             assert!(
                 html.contains(expected),
@@ -216,6 +216,9 @@ mod tests {
             "outbound_click",
             "contact_click",
             "site_section",
+            "visibilitychange",
+            "readConsent() === value",
+            "analytics_storage: \"granted\"",
         ] {
             assert!(
                 html.contains(expected),

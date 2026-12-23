@@ -60,6 +60,28 @@
         "itc_consent=" +
         value +
         "; Domain=.rust.contact; Path=/; Max-Age=31536000; SameSite=Lax; Secure";
+      return readConsent() === value;
+    }
+
+    function applyConsent(value) {
+      if (value === "granted") {
+        gtag("consent", "update", { analytics_storage: "granted" });
+        document.documentElement.classList.remove("itc-consent-needed");
+        return;
+      }
+      if (value === "denied") {
+        gtag("consent", "update", { analytics_storage: "denied" });
+        document.documentElement.classList.remove("itc-consent-needed");
+        return;
+      }
+      document.documentElement.classList.add("itc-consent-needed");
+    }
+
+    function syncConsent() {
+      var value = readConsent();
+      if (value === "granted" || value === "denied") {
+        applyConsent(value);
+      }
     }
 
     function siteSection(hostname, pathname) {
@@ -161,8 +183,8 @@
       ad_personalization: "denied",
       wait_for_update: 500,
     });
-    if (consent === "granted") {
-      gtag("consent", "update", { analytics_storage: "granted" });
+    if (consent === "granted" || consent === "denied") {
+      applyConsent(consent);
     }
 
     var loader = document.createElement("script");
@@ -183,14 +205,15 @@
         return;
       }
       if (target.closest(".consent-banner__accept")) {
-        writeConsent("granted");
-        gtag("consent", "update", { analytics_storage: "granted" });
-        document.documentElement.classList.remove("itc-consent-needed");
+        if (writeConsent("granted")) {
+          applyConsent("granted");
+        }
         return;
       }
       if (target.closest(".consent-banner__decline")) {
-        writeConsent("denied");
-        document.documentElement.classList.remove("itc-consent-needed");
+        if (writeConsent("denied")) {
+          applyConsent("denied");
+        }
         return;
       }
       var anchor = target.closest("a");
@@ -229,5 +252,12 @@
         });
       }
     });
+
+    document.addEventListener("visibilitychange", function () {
+      if (document.visibilityState === "visible") {
+        syncConsent();
+      }
+    });
+    window.addEventListener("focus", syncConsent);
   })();
 </script>
