@@ -5,8 +5,8 @@ mod components;
 mod document;
 
 use components::{
-    portfolio_home::PortfolioHome, project_page::ProjectPage, site_footer::SiteFooter,
-    site_header::SiteHeader, site_layout::site_layout,
+    consent_banner::ConsentBanner, portfolio_home::PortfolioHome, project_page::ProjectPage,
+    site_footer::SiteFooter, site_header::SiteHeader, site_layout::site_layout,
 };
 #[cfg(feature = "ssr")]
 pub use document::{PageMeta, render_document};
@@ -39,22 +39,25 @@ pub fn App() -> impl IntoView {
 
 #[component]
 fn SitePage(page: &'static str) -> impl IntoView {
-    site_layout(
-        page,
-        Box::new(move || {
-            view! {
-                <SiteHeader />
-                <main>
-                    {match page {
-                        "home" => view! { <PortfolioHome /> }.into_any(),
-                        _ => view! { <ProjectPage page /> }.into_any(),
-                    }}
-                </main>
-                <SiteFooter />
-            }
-            .into_any()
-        }),
-    )
+    view! {
+        {site_layout(
+            page,
+            Box::new(move || {
+                view! {
+                    <SiteHeader />
+                    <main>
+                        {match page {
+                            "home" => view! { <PortfolioHome /> }.into_any(),
+                            _ => view! { <ProjectPage page /> }.into_any(),
+                        }}
+                    </main>
+                    <SiteFooter />
+                }
+                .into_any()
+            }),
+        )}
+        <ConsentBanner />
+    }
 }
 
 #[cfg(any(feature = "hydrate", test))]
@@ -162,16 +165,16 @@ mod tests {
     #[test]
     fn seo_head_renders_template_attributes_and_escapes_values() {
         let html = render_seo_head(
-            "Rust.Contact & \"Rust\" <projects>",
+            "rust.contact & \"Rust\" <projects>",
             "Products & \"frameworks\"",
             "https://rust.contact/serenade/",
         );
         for expected in [
-            "<title>Rust.Contact &amp; \"Rust\" &lt;projects&gt;</title>",
+            "<title>rust.contact &amp; \"Rust\" &lt;projects&gt;</title>",
             "property=\"og:title\"",
             "property=\"og:description\"",
             "property=\"og:url\"",
-            "content=\"Rust.Contact &amp; &quot;Rust&quot; &lt;projects&gt;\"",
+            "content=\"rust.contact &amp; &quot;Rust&quot; &lt;projects&gt;\"",
             "content=\"Products &amp; &quot;frameworks&quot;\"",
             "href=\"https://rust.contact/serenade/\"",
             "content=\"https://rust.contact/serenade/\"",
@@ -187,6 +190,63 @@ mod tests {
         }
         assert_eq!(html.matches("<title>").count(), 1);
         assert!(!html.contains("{{"));
+        assert!(html.contains("name=\"application-name\" content=\"rust.contact\""));
+        assert!(html.contains("property=\"og:site_name\" content=\"rust.contact\""));
+        assert!(!html.contains("Rust.Contact"));
+    }
+
+    #[test]
+    fn analytics_head_includes_ga4_consent_bootstrap() {
+        let html = render_seo_head("Title", "Description", "https://rust.contact/");
+        for expected in [
+            "G-DFFP3PPLXB",
+            "googletagmanager.com/gtag/js?id=G-DFFP3PPLXB",
+            "analytics_storage: \"denied\"",
+            "ad_storage: \"denied\"",
+            "ad_user_data: \"denied\"",
+            "ad_personalization: \"denied\"",
+            "wait_for_update: 500",
+            "itc_consent",
+            "Domain=.rust.contact",
+            "cookie_domain: \"rust.contact\"",
+            "send_page_view: false",
+            "host === \"rust.contact\" || host.endsWith(\".rust.contact\")",
+            "page_view",
+            "project_nav_click",
+            "outbound_click",
+            "contact_click",
+            "site_section",
+        ] {
+            assert!(
+                html.contains(expected),
+                "missing analytics output: {expected}\n{html}"
+            );
+        }
+        assert!(!html.contains("GTM-"));
+        assert!(!html.contains("Rust.Contact"));
+    }
+
+    #[test]
+    fn consent_banner_is_prerendered_outside_site_shell() {
+        let html = render(
+            "home",
+            meta("Title", "Description", "https://rust.contact/"),
+            &DocumentAssets::default(),
+        );
+        let body_start = html.find("<body>").expect("document body");
+        let body = &html[body_start..];
+        let shell = body.find("class=\"site-shell").expect("site shell");
+        let banner = body
+            .find("class=\"consent-banner\"")
+            .expect("consent banner");
+        assert!(
+            banner > shell,
+            "consent banner must render after the site shell"
+        );
+        assert!(body.contains("consent-banner__accept"));
+        assert!(body.contains("consent-banner__decline"));
+        assert!(body.contains("analytics cookies"));
+        assert!(!html.contains("Rust.Contact"));
     }
 
     #[test]

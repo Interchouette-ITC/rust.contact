@@ -1,20 +1,233 @@
 <title>{{ title }}</title>
 <meta name="description" content="{{ description }}" />
-<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1" />
-<meta name="application-name" content="Rust.Contact" />
+<meta
+  name="robots"
+  content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1"
+/>
+<meta name="application-name" content="rust.contact" />
 <link rel="canonical" href="{{ canonical }}" />
 <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
-<meta property="og:site_name" content="Rust.Contact" />
+<meta property="og:site_name" content="rust.contact" />
 <meta property="og:type" content="website" />
 <meta property="og:title" content="{{ title }}" />
 <meta property="og:description" content="{{ description }}" />
 <meta property="og:url" content="{{ canonical }}" />
 <meta property="og:image" content="https://rust.contact/rust.contact.png" />
 <meta property="og:image:type" content="image/png" />
-<meta property="og:image:alt" content="Rust.Contact" />
+<meta property="og:image:alt" content="rust.contact" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="{{ title }}" />
 <meta name="twitter:description" content="{{ description }}" />
 <meta name="twitter:image" content="https://rust.contact/rust.contact.png" />
-<meta name="twitter:image:alt" content="Rust.Contact" />
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Rust.Contact","url":"https://rust.contact/","description":"Independent Rust products, frameworks and open-source projects from Interchouette-ITC.","inLanguage":"en","publisher":{"@type":"Organization","name":"Interchouette-ITC","url":"https://github.com/Interchouette-ITC/"}}</script>
+<meta name="twitter:image:alt" content="rust.contact" />
+<script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "rust.contact",
+    "url": "https://rust.contact/",
+    "description": "Independent Rust products, frameworks and open-source projects from Interchouette-ITC.",
+    "inLanguage": "en",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Interchouette-ITC",
+      "url": "https://github.com/Interchouette-ITC/"
+    }
+  }
+</script>
+<script>
+  (function () {
+    var host = location.hostname;
+    var analyticsHost =
+      host === "rust.contact" || host.endsWith(".rust.contact");
+    if (!analyticsHost) {
+      return;
+    }
+
+    function readConsent() {
+      var parts = document.cookie.split(";");
+      for (var i = 0; i !== parts.length; i++) {
+        var part = parts[i].trim();
+        if (part.indexOf("itc_consent=") === 0) {
+          return part.slice(12);
+        }
+      }
+      return "";
+    }
+
+    function writeConsent(value) {
+      document.cookie =
+        "itc_consent=" +
+        value +
+        "; Domain=.rust.contact; Path=/; Max-Age=31536000; SameSite=Lax; Secure";
+    }
+
+    function siteSection(hostname, pathname) {
+      var subdomain = hostname.split(".")[0] || "";
+      if (subdomain === "serenade") {
+        return "serenade";
+      }
+      if (subdomain === "rustashop") {
+        return "rustashop";
+      }
+      if (subdomain === "rangular") {
+        return "rangular";
+      }
+      if (subdomain === "open-trading" || subdomain === "opentrading") {
+        return "opentrading";
+      }
+      if (subdomain === "interfire") {
+        return "interfire";
+      }
+      if (subdomain === "itcy") {
+        return "itcy";
+      }
+      var path = pathname.replace(/^\/+|\/+$/g, "");
+      if (path === "serenade") {
+        return "serenade";
+      }
+      if (path === "rustashop") {
+        return "rustashop";
+      }
+      if (path === "rangular") {
+        return "rangular";
+      }
+      if (path === "opentrading") {
+        return "opentrading";
+      }
+      if (path === "interfire") {
+        return "interfire";
+      }
+      if (path === "itcy") {
+        return "itcy";
+      }
+      return "home";
+    }
+
+    function isSiteHost(hostname) {
+      return hostname === "rust.contact" || hostname.endsWith(".rust.contact");
+    }
+
+    function hostIs(hostname, domain) {
+      return hostname === domain || hostname.endsWith("." + domain);
+    }
+
+    function linkDomain(hostname) {
+      var name = hostname.replace(/^www\./, "");
+      if (hostIs(name, "github.com")) {
+        return "github";
+      }
+      if (name === "x.com" || name === "twitter.com") {
+        return "x";
+      }
+      if (hostIs(name, "linkedin.com")) {
+        return "linkedin";
+      }
+      if (hostIs(name, "interchouette.net")) {
+        return "interchouette.net";
+      }
+      if (name === "serenade.rs") {
+        return "serenade.rs";
+      }
+      if (name === "rust-lang.org") {
+        return "rust-lang.org";
+      }
+      return "";
+    }
+
+    function sendEvent(name, params) {
+      if (typeof gtag !== "function") {
+        return;
+      }
+      gtag("event", name, params);
+    }
+
+    var site_section = siteSection(host, location.pathname);
+    var consent = readConsent();
+    if (consent !== "granted" && consent !== "denied") {
+      document.documentElement.classList.add("itc-consent-needed");
+    }
+
+    window.dataLayer = window.dataLayer || [];
+    function gtag() {
+      window.dataLayer.push(arguments);
+    }
+    window.gtag = gtag;
+
+    gtag("consent", "default", {
+      analytics_storage: "denied",
+      ad_storage: "denied",
+      ad_user_data: "denied",
+      ad_personalization: "denied",
+      wait_for_update: 500,
+    });
+    if (consent === "granted") {
+      gtag("consent", "update", { analytics_storage: "granted" });
+    }
+
+    var loader = document.createElement("script");
+    loader.async = true;
+    loader.src = "https://www.googletagmanager.com/gtag/js?id=G-DFFP3PPLXB";
+    document.head.appendChild(loader);
+
+    gtag("js", new Date());
+    gtag("config", "G-DFFP3PPLXB", {
+      cookie_domain: "rust.contact",
+      send_page_view: false,
+    });
+    sendEvent("page_view", { site_section: site_section });
+
+    document.addEventListener("click", function (event) {
+      var target = event.target;
+      if (!target || !target.closest) {
+        return;
+      }
+      if (target.closest(".consent-banner__accept")) {
+        writeConsent("granted");
+        gtag("consent", "update", { analytics_storage: "granted" });
+        document.documentElement.classList.remove("itc-consent-needed");
+        return;
+      }
+      if (target.closest(".consent-banner__decline")) {
+        writeConsent("denied");
+        document.documentElement.classList.remove("itc-consent-needed");
+        return;
+      }
+      var anchor = target.closest("a");
+      if (!anchor) {
+        return;
+      }
+      var href = anchor.getAttribute("href");
+      if (!href) {
+        return;
+      }
+      if (href.indexOf("mailto:hi@rust.contact") === 0) {
+        sendEvent("contact_click", { site_section: site_section });
+        return;
+      }
+      var url;
+      try {
+        url = new URL(href, location.href);
+      } catch (error) {
+        return;
+      }
+      if (isSiteHost(url.hostname)) {
+        var to_section = siteSection(url.hostname, url.pathname);
+        if (to_section !== site_section) {
+          sendEvent("project_nav_click", {
+            site_section: site_section,
+            to_section: to_section,
+          });
+        }
+        return;
+      }
+      var outbound = linkDomain(url.hostname);
+      if (outbound) {
+        sendEvent("outbound_click", {
+          site_section: site_section,
+          link_domain: outbound,
+        });
+      }
+    });
+  })();
+</script>

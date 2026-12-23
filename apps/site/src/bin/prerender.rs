@@ -67,7 +67,7 @@ fn page_metadata(page: &str) -> (&'static str, &'static str) {
             "Explore ITCy, an AI operator for Interchouette ITC.",
         ),
         _ => (
-            "Rust.Contact - Independent Rust projects from ITC",
+            "rust.contact - Independent Rust projects from ITC",
             "Independent Rust products, frameworks and open-source projects from Interchouette-ITC.",
         ),
     }
