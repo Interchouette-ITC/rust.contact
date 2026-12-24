@@ -129,8 +129,8 @@ html.itc-consent-needed .consent-banner {
 @media (max-width: 720px) {
   .consent-banner {
     top: calc(4.7rem + env(safe-area-inset-top, 0px));
-    left: max(calc(0.95rem + 30px), env(safe-area-inset-left));
-    width: calc(100% - 1.7rem - 30px);
+    left: max(0.75rem, env(safe-area-inset-left));
+    width: calc(100% - 1.5rem);
     padding: 0.8rem 0.9rem 0.85rem;
   }
 
