@@ -45,6 +45,7 @@ fn SitePage(page: &'static str) -> impl IntoView {
             Box::new(move || {
                 view! {
                     <SiteHeader />
+                    <ConsentBanner />
                     <main>
                         {match page {
                             "home" => view! { <PortfolioHome /> }.into_any(),
@@ -56,7 +57,6 @@ fn SitePage(page: &'static str) -> impl IntoView {
                 .into_any()
             }),
         )}
-        <ConsentBanner />
     }
 }
 
@@ -233,7 +233,7 @@ mod tests {
     }
 
     #[test]
-    fn consent_banner_is_prerendered_outside_site_shell() {
+    fn consent_banner_is_prerendered_inside_site_shell() {
         let html = render(
             "home",
             meta("Title", "Description", "https://rust.contact/"),
@@ -245,10 +245,18 @@ mod tests {
         let banner = body
             .find("class=\"consent-banner\"")
             .expect("consent banner");
+        let shell_end = body.rfind("</div>").expect("site shell close");
         assert!(
-            banner > shell,
-            "consent banner must render after the site shell"
+            banner > shell && banner < shell_end,
+            "consent banner must render inside the site shell"
         );
+        let header = body.find("class=\"site-header\"").expect("site header");
+        let main = body.find("<main>").expect("main");
+        assert!(
+            header < banner && banner < main,
+            "consent banner must render after the header and before main"
+        );
+        assert!(body.contains("id=\"site-nav-toggle\""));
         assert!(body.contains("consent-banner__accept"));
         assert!(body.contains("consent-banner__decline"));
         assert!(body.contains("consent-banner__ferris"));

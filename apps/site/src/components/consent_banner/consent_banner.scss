@@ -138,3 +138,21 @@ html.itc-consent-needed .consent-banner {
     width: 124px;
   }
 }
+
+@media (max-width: 760px) {
+  html.itc-consent-needed:has(#site-nav-toggle:checked) .consent-banner {
+    position: relative;
+    top: auto;
+    left: auto;
+    right: auto;
+    width: min(26.5rem, calc(100% - 1.5rem));
+    max-width: none;
+    margin: 0.75rem auto 0.35rem;
+  }
+}
+
+@media (max-width: 720px) {
+  html.itc-consent-needed:has(#site-nav-toggle:checked) .consent-banner {
+    width: calc(100% - 1.5rem);
+  }
+}
