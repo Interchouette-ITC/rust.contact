@@ -38,6 +38,22 @@
 <script>
   (function () {
     var host = location.hostname;
+    if (host === "localhost" || host === "127.0.0.1") {
+      document.documentElement.classList.add("itc-consent-needed");
+      document.addEventListener("click", function (event) {
+        var target = event.target;
+        if (!target || !target.closest) {
+          return;
+        }
+        if (
+          target.closest(".consent-banner__accept") ||
+          target.closest(".consent-banner__decline")
+        ) {
+          document.documentElement.classList.remove("itc-consent-needed");
+        }
+      });
+      return;
+    }
     var analyticsHost =
       host === "rust.contact" || host.endsWith(".rust.contact");
     if (!analyticsHost) {

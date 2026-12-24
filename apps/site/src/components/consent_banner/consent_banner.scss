@@ -1,20 +1,21 @@
 .consent-banner {
   display: none;
   position: fixed;
-  right: 0;
-  bottom: 0;
-  left: 0;
+  top: calc(5.15rem + env(safe-area-inset-top, 0px));
+  left: max(calc(1.5rem + 30px), env(safe-area-inset-left));
+  right: auto;
+  bottom: auto;
   z-index: 40;
   box-sizing: border-box;
-  width: calc(100% - 32px);
-  max-width: 1120px;
-  margin: 0 auto 16px;
-  padding: 1rem 1.15rem;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
+  width: calc(100% - 1.7rem);
+  max-width: 22.5rem;
+  margin: 0;
+  padding: 0.85rem 1rem 0.9rem;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.7rem;
   border: 1px solid #2a2c39;
-  border-radius: 12px;
+  border-radius: 14px;
   background: #171926;
   box-shadow: 0 16px 40px rgb(0 0 0 / 35%);
   color: #f3f2f7;
@@ -24,6 +25,19 @@ html.itc-consent-needed .consent-banner {
   display: flex;
 }
 
+.consent-banner__ferris {
+  display: block;
+  width: 148px;
+  height: auto;
+  margin: 0 auto;
+  pointer-events: none;
+}
+
+.consent-banner__copy {
+  display: grid;
+  gap: 0.3rem;
+}
+
 .consent-banner p {
   margin: 0;
   color: #c5c8d4;
@@ -31,9 +45,15 @@ html.itc-consent-needed .consent-banner {
   line-height: 1.45;
 }
 
+.consent-banner__joke {
+  color: #f3f2f7;
+  font-weight: 650;
+}
+
 .consent-banner__actions {
   display: inline-flex;
   flex: 0 0 auto;
+  justify-content: flex-end;
   gap: 0.6rem;
 }
 
@@ -72,15 +92,49 @@ html.itc-consent-needed .consent-banner {
   outline: none;
 }
 
-@media (max-width: 720px) {
+@media (min-width: 721px) {
   .consent-banner {
-    flex-direction: column;
-    align-items: stretch;
-    width: calc(100% - 24px);
-    margin-bottom: 12px;
+    display: none;
+    width: 26.5rem;
+    max-width: 26.5rem;
+    grid-template-columns: 118px 1fr;
+    grid-template-areas:
+      "ferris copy"
+      "ferris actions";
+    column-gap: 0.85rem;
+    row-gap: 0.65rem;
+    align-items: center;
+    padding: 0.8rem 0.95rem;
+  }
+
+  html.itc-consent-needed .consent-banner {
+    display: grid;
+  }
+
+  .consent-banner__ferris {
+    grid-area: ferris;
+    width: 118px;
+    margin: 0;
+  }
+
+  .consent-banner__copy {
+    grid-area: copy;
   }
 
   .consent-banner__actions {
-    justify-content: flex-end;
+    grid-area: actions;
+  }
+}
+
+@media (max-width: 720px) {
+  .consent-banner {
+    top: calc(4.7rem + env(safe-area-inset-top, 0px));
+    left: max(calc(0.95rem + 30px), env(safe-area-inset-left));
+    width: calc(100% - 1.7rem - 30px);
+    padding: 0.8rem 0.9rem 0.85rem;
+  }
+
+  .consent-banner__ferris {
+    width: 124px;
   }
 }

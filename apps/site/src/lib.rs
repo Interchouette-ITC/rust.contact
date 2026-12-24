@@ -211,6 +211,9 @@ mod tests {
             "cookie_domain: \"rust.contact\"",
             "send_page_view: false",
             "host === \"rust.contact\" || host.endsWith(\".rust.contact\")",
+            "localhost",
+            "127.0.0.1",
+            "itc-consent-needed",
             "page_view",
             "project_nav_click",
             "outbound_click",
@@ -248,7 +251,10 @@ mod tests {
         );
         assert!(body.contains("consent-banner__accept"));
         assert!(body.contains("consent-banner__decline"));
-        assert!(body.contains("analytics cookies"));
+        assert!(body.contains("consent-banner__ferris"));
+        assert!(body.contains("/Ferris-cookies.png"));
+        assert!(body.contains("Want a bite? Want a byte?"));
+        assert!(body.contains("Ferris baked analytics cookies."));
         assert!(!html.contains("Rust.Contact"));
     }
 
